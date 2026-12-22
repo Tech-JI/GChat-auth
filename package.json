@@ -1,0 +1,17 @@
+{
+  "name": "gchat",
+  "version": "0.1.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "allowScripts": {
+    "bbs-node-reference": true
+  },
+  "dependencies": {
+    "bbs-node-reference": "git+https://github.com/microsoft/bbs-node-reference.git#e43cce1d7c3174889dde33df9a1d2a6ba135bb52"
+  }
+}
