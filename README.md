@@ -2,7 +2,7 @@
 
 Authentication for anonymous posting on GChat.
 
-Uses BBS signature to provide anonymous posting on GChat. Users initially autheicate and obtain a credential from the issuer. The user can use the credential to generate unlimited uncorrelated persona to post on the server. The server verifies that the persona belongs to a valid credential-holder and allows the user to post.
+Uses BBS signature to provide anonymous posting on GChat. Users initially autheicate and obtain a credential from the issuer. The user can use the credential to generate unlimited uncorrelated persona to post on the server. The server verifies that the persona belongs to a valid credential holder and allows the user to post.
 
 ## Security
 
@@ -33,18 +33,18 @@ async function example() {
   const credential = await issuer.issueCredential(secretKey);
 
   // User: receive the credential privately. Keep it and private keys local.
-  const holder = user.createHolder(publicKey, credential, forum);
-  const alice = holder.createPersona();
-  const bob = holder.createPersona();
+  const postingUser = user.createUser(publicKey, credential, forum);
+  const alice = postingUser.createPersona();
+  const bob = postingUser.createPersona();
 
   // Server: keep this instance across requests, not one per submission.
-  const verifier = server.createVerifier(publicKey, forum);
+  const forumServer = server.createServer(publicKey, forum);
   for (const persona of [alice, bob, alice]) {
-    const challenge = verifier.challenge(); // send to the user
+    const challenge = forumServer.challenge(); // send to the user
     const post = JSON.stringify({ thread: 123, body: 'Hello' });
-    const authorization = await holder.authorizePost(persona, challenge, post);
+    const authorization = await postingUser.authorizePost(persona, challenge, post);
     // Send only post and authorization to the server.
-    const id = await verifier.verifyPost(post, authorization);
+    const id = await forumServer.verifyPost(post, authorization);
     if (id === null) throw new Error('Unauthorized');
     console.log('Accepted post by', id);
   }
@@ -64,7 +64,7 @@ Sign the exact string the server will process, including all relevant fields suc
 - The issuer signs one random hidden message. Every authorization includes a randomized proof of membership and an Ed25519 signature over the same versioned forum, persona ID, challenge and post. No credential identifier is disclosed. Reusing a persona intentionally links posts. Use new personas across forums.
 - This proves possession, not identity or non-transferability. Credentials are bearer secrets with no individual revocation or expiry. The issuer can issue more credentials. Any valid credential plus the persona private key suffices. Do not log credentials or send them to the forum.
 - Network addresses, cookies, timing, writing style and per-user issuer keys can still link personas. Keep issuer login sessions separate from posting. Tests check randomization and binding, not a formal anonymity guarantee.
-- Challenges expire in two minutes, are single-use and local to one verifier (10,000 outstanding). Route requests to the issuing instance or implement shared atomic consumption before scaling. Rate-limit endpoints, cap request sizes and use TLS.
+- Challenges expire in two minutes, are single-use and local to one server (10,000 outstanding). Route requests to the issuing instance or implement shared atomic consumption before scaling. Rate-limit endpoints, cap request sizes and use TLS.
 
 ## Replacing BBS
 

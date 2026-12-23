@@ -29,12 +29,12 @@ export interface Issuer {
   publicKey: string;
 }
 
-export interface Holder {
+export interface User {
   createPersona(): Persona;
   authorizePost(persona: Persona, challenge: string, post: string): Promise<Authorization>;
 }
 
-export interface Verifier {
+export interface Server {
   challenge(): string;
   verifyPost(post: string, authorization: Authorization | null | unknown): Promise<string | null>;
 }

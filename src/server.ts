@@ -1,15 +1,15 @@
 import referenceProvider from "./reference.js";
 import * as crypto from "node:crypto";
-import type { AuthProvider, Authorization, Verifier } from "./types.js";
+import type { AuthProvider, Authorization, Server } from "./types.js";
 import { checkForum, context } from "./context.js";
 
 const PENDING_CAPACITY = 10000;
 const PENDING_EXPIRY_MS = 120000;
 
 export function createServer(provider: AuthProvider = referenceProvider): {
-  createVerifier(publicKey: string, forum: string): Verifier;
+  createServer(publicKey: string, forum: string): Server;
 } {
-  function createVerifier(publicKey: string, forum: string): Verifier {
+  function createServer(publicKey: string, forum: string): Server {
     checkForum(forum);
     const pending = new Map<string, number>();
     return {
@@ -47,5 +47,5 @@ export function createServer(provider: AuthProvider = referenceProvider): {
       },
     };
   }
-  return { createVerifier };
+  return { createServer };
 }

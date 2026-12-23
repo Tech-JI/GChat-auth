@@ -1,12 +1,12 @@
 import referenceProvider from "./reference.js";
 import * as crypto from "node:crypto";
 import { checkForum, context } from "./context.js";
-import type { AuthProvider, Credential, Holder, Persona } from "./types.js";
+import type { AuthProvider, Credential, User, Persona } from "./types.js";
 
 export function createUser(provider: AuthProvider = referenceProvider): {
-  createHolder(publicKey: string, credential: Credential, forum: string): Holder;
+  createUser(publicKey: string, credential: Credential, forum: string): User;
 } {
-  function createHolder(publicKey: string, credential: Credential, forum: string): Holder {
+  function createUser(publicKey: string, credential: Credential, forum: string): User {
     checkForum(forum);
     return {
       createPersona,
@@ -19,7 +19,7 @@ export function createUser(provider: AuthProvider = referenceProvider): {
     };
   }
 
-  return { createHolder };
+  return { createUser };
 }
 
 function createPersona(): Persona {
