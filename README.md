@@ -29,15 +29,22 @@ sequenceDiagram
     participant Issuer
     participant Forum as Forum server
 
-    User->>Issuer: Authenticate and request credential: issueCredential(secretKey)
-    Issuer-->>User: Credential, delivered privately
-    Note over User: createUser(publicKey, credential, forum), then createPersona()
+    User->>Issuer: Request a credential
+    User->>Issuer: Application-defined interactive authentication
+    alt Authentication succeeds
+        Issuer->>Issuer: issueCredential(secretKey)
+        Issuer-->>User: Credential, delivered privately
+    else Authentication fails
+        Issuer-->>User: Authentication failure
+    end
+    Note over User: Create forum-specific user: createUser(publicKey, credential, forum)
+    Note over User: Create persona: user.createPersona()
     User->>Forum: Request challenge: challenge()
     Forum-->>User: Single-use challenge
     Note over User: authorizePost(persona, challenge, post)
     User->>Forum: Submit post and authorization
     Forum->>Forum: verifyPost(post, authorization)
-    Forum-->>User: Accept with persona ID or reject
+    Forum-->>User: Return persona ID on success, or null on failure
 ```
 
 ```js
