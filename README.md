@@ -79,6 +79,20 @@ async function example() {
 example().catch(console.error);
 ```
 
+## Security
+
+GChat-auth separates eligibility from identity. An issuer gives an authenticated applicant a credential. The applicant then uses that credential to prove eligibility to a forum without revealing the credential or a credential identifier.
+
+- **What a post proves.** The authorization contains a fresh, randomized proof that the user has a credential issued by the configured issuer. It also contains an Ed25519 signature made with the persona's private key.
+- **What the forum checks.** The signature and proof are bound to the exact forum, persona ID, challenge, and post text. Changing any of these values makes verification fail. A successful verification returns the persona ID.
+- **Linkability.** Posts made with the same persona have the same persona ID and can be linked. Create a new persona for each forum when you need separation. The protocol does not protect against links through network addresses, cookies, timing, writing style, or other application data. Keep issuer login sessions separate from posting sessions.
+- **Credential handling.** Credentials and private keys are bearer secrets. Anyone who obtains both a valid credential and a persona's private key can create valid authorizations. Keep them local, do not log them, and never send them to the forum. Credentials do not expire or support individual revocation, and the issuer can issue additional credentials.
+- **Challenges and deployment.** Challenges expire after two minutes, are single-use, and are stored in one server instance. Each instance accepts at most 10,000 outstanding challenges. When running multiple instances, route a challenge and its post to the same instance or add shared atomic challenge consumption. Use TLS, rate-limit endpoints, and cap request sizes.
+
+This project is a prototype. The default BBS implementation is Microsoft's reference implementation, which Microsoft says is unsuitable for production and lacks side-channel hardening. The tests cover randomization and binding checks, but they do not establish a formal anonymity or security guarantee.
+
+See [Replacing BBS](#replacing-bbs) for instructions on providing an alternative implementation.
+
 ## API
 
 The package exports `createIssuer`, `createUser`, and `createServer` from `build/index.js`. Each factory accepts an optional provider. See [Replacing BBS](#replacing-bbs).
@@ -105,18 +119,6 @@ Use the server API to issue single-use challenges and verify authorized posts.
 - `createServer().createServer(publicKey, forum)` creates a verifier for a forum.
 - `server.challenge()` creates a challenge.
 - `server.verifyPost(post, authorization)` returns the persona ID on success, or `null` on failure.
-
-## Security
-
-GChat-auth separates eligibility from identity. An issuer gives an authenticated applicant a credential. The applicant then uses that credential to prove eligibility to a forum without revealing the credential or a credential identifier.
-
-- **What a post proves.** The authorization contains a fresh, randomized proof that the user has a credential issued by the configured issuer. It also contains an Ed25519 signature made with the persona's private key.
-- **What the forum checks.** The signature and proof are bound to the exact forum, persona ID, challenge, and post text. Changing any of these values makes verification fail. A successful verification returns the persona ID.
-- **Linkability.** Posts made with the same persona have the same persona ID and can be linked. Create a new persona for each forum when you need separation. The protocol does not protect against links through network addresses, cookies, timing, writing style, or other application data. Keep issuer login sessions separate from posting sessions.
-- **Credential handling.** Credentials and private keys are bearer secrets. Anyone who obtains both a valid credential and a persona's private key can create valid authorizations. Keep them local, do not log them, and never send them to the forum. Credentials do not expire or support individual revocation, and the issuer can issue additional credentials.
-- **Challenges and deployment.** Challenges expire after two minutes, are single-use, and are stored in one server instance. Each instance accepts at most 10,000 outstanding challenges. When running multiple instances, route a challenge and its post to the same instance or add shared atomic challenge consumption. Use TLS, rate-limit endpoints, and cap request sizes.
-
-This project is a prototype. The default BBS implementation is Microsoft's reference implementation, which Microsoft says is unsuitable for production and lacks side-channel hardening. The tests cover randomization and binding checks, but they do not establish a formal anonymity or security guarantee.
 
 ### Replacing BBS
 
