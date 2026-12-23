@@ -43,25 +43,27 @@ sequenceDiagram
         end
     end
     User->>User: user.createUser(publicKey, credential, forum)
-    User->>User: createPersona()
-    User->>Forum: Request challenge
-    Forum->>Forum: challenge()
-    Forum-->>User: Single-use challenge
-    User->>User: authorizePost(persona, challenge, post)
-    User->>Forum: Submit post and authorization
-    Forum->>Forum: verifyPost(post, authorization)
-    activate Forum
-    alt authorization valid
-        Forum-->>Forum: personaID
-    else authorization invalid
-        Forum-->>Forum: null
-    end
-    deactivate Forum
-    alt verifyPost returns persona ID
-        Forum->>Forum: Create post
-        Forum-->>User: Accept request
-    else verifyPost returns null
-        Forum-->>User: Reject request
+    loop For each persona and post
+        User->>User: createPersona()
+        User->>Forum: Request challenge
+        Forum->>Forum: challenge()
+        Forum-->>User: Single-use challenge
+        User->>User: authorizePost(persona, challenge, post)
+        User->>Forum: Submit post and authorization
+        Forum->>Forum: verifyPost(post, authorization)
+        activate Forum
+        alt authorization valid
+            Forum-->>Forum: personaID
+        else authorization invalid
+            Forum-->>Forum: null
+        end
+        deactivate Forum
+        alt verifyPost returns persona ID
+            Forum->>Forum: Create post
+            Forum-->>User: Accept request
+        else verifyPost returns null
+            Forum-->>User: Reject request
+        end
     end
 ```
 
