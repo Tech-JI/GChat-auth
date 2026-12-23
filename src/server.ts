@@ -6,9 +6,11 @@ import { checkForum, context } from "./context.js";
 const PENDING_CAPACITY = 10000;
 const PENDING_EXPIRY_MS = 120000;
 
-export function createServer(provider: ServerProvider = referenceProvider): {
+export interface ServerApi {
   createServer(publicKey: string, forum: string): Server;
-} {
+}
+
+export function createServer(provider: ServerProvider = referenceProvider): ServerApi {
   function createServer(publicKey: string, forum: string): Server {
     checkForum(forum);
     const pending = new Map<string, number>();

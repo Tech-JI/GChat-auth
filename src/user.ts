@@ -3,9 +3,11 @@ import * as crypto from "node:crypto";
 import { checkForum, context } from "./context.js";
 import type { UserProvider, Credential, User, Persona } from "./types.js";
 
-export function createUser(provider: UserProvider = referenceProvider): {
+export interface UserApi {
   createUser(publicKey: string, credential: Credential, forum: string): User;
-} {
+}
+
+export function createUser(provider: UserProvider = referenceProvider): UserApi {
   function createUser(publicKey: string, credential: Credential, forum: string): User {
     checkForum(forum);
     return {
