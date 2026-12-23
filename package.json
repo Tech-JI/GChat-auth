@@ -1,17 +1,23 @@
 {
-  "name": "gchat",
+  "name": "GChat-auth",
   "version": "0.1.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Authentication for anonymous posting on GChat.",
+  "main": "build/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc --noCheck --target es2020 --module commonjs --outDir build/bbs node_modules/bbs-node-reference/src/bbs.ts node_modules/bbs-node-reference/src/utils.ts node_modules/bbs-node-reference/src/math.ts node_modules/bbs-node-reference/src/ciphersuite.ts && node -e \"require('node:fs').writeFileSync('build/bbs/package.json', JSON.stringify({type:'commonjs'}))\" && tsc --noCheck --target es2020 --module NodeNext --moduleResolution NodeNext --rootDir src --outDir build src/index.ts src/reference.ts",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "allowScripts": {
     "bbs-node-reference": true
   },
   "dependencies": {
     "bbs-node-reference": "git+https://github.com/microsoft/bbs-node-reference.git#e43cce1d7c3174889dde33df9a1d2a6ba135bb52"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
   }
 }
