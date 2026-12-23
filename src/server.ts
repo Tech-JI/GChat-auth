@@ -30,15 +30,16 @@ export function createServer(provider: ServerProvider = referenceProvider): {
           const { id, challenge, proof, signature } = authorization as Partial<Authorization>;
           const expiry = pending.get(challenge as string);
           if (!expiry || expiry <= Date.now()) return null;
-          if (typeof id !== "string" || id.length !== 43 ||
-              typeof signature !== "string" || signature.length !== 86) return null;
+          if (typeof id !== "string" || typeof signature !== "string") return null;
           const key = crypto.createPublicKey({
             format: "jwk",
             key: { kty: "OKP", crv: "Ed25519", x: id },
           });
           if (key.export({ format: "jwk" }).x !== id) return null;
           const data = context(forum, id, challenge as string, post);
-          if (!crypto.verify(null, data, key, Buffer.from(signature, "base64url"))) return null;
+          const signatureBytes = Buffer.from(signature, "base64url");
+          if (signatureBytes.toString("base64url") !== signature ||
+              !crypto.verify(null, data, key, signatureBytes)) return null;
           if (await provider.verify(publicKey, proof as string, data) !== true) return null;
           return expiry > Date.now() && pending.delete(challenge as string) ? id : null;
         } catch {
