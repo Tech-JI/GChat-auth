@@ -38,7 +38,9 @@ sequenceDiagram
         Issuer->>Issuer: issueCredential(secretKey)
         Issuer-->>User: Credential, delivered privately
     else Authentication fails
-        Issuer-->>User: Authentication failure
+        break Authentication fails
+            Issuer-->>User: Authentication failure
+        end
     end
     User->>User: user.createUser(publicKey, credential, forum)
     User->>User: createPersona()
