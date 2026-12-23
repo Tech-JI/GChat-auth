@@ -10,3 +10,6 @@
 !/src/*.ts
 !/.npmignore
 !/forum.test.js
+!/eslint.config.mjs
+!/.github/
+!/.github/**

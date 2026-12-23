@@ -6,6 +6,8 @@
   "scripts": {
     "build": "tsc --noCheck --target es2020 --module commonjs --outDir build/bbs node_modules/bbs-node-reference/src/bbs.ts node_modules/bbs-node-reference/src/utils.ts node_modules/bbs-node-reference/src/math.ts node_modules/bbs-node-reference/src/ciphersuite.ts && node -e \"require('node:fs').writeFileSync('build/bbs/package.json', JSON.stringify({type:'commonjs'}))\" && tsc --noCheck --target es2020 --module NodeNext --moduleResolution NodeNext --rootDir src --outDir build src/index.ts src/reference.ts",
     "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
     "test": "npm run build && node --test"
   },
   "keywords": [],
@@ -17,7 +19,10 @@
     "bbs-node-reference": "git+https://github.com/microsoft/bbs-node-reference.git#e43cce1d7c3174889dde33df9a1d2a6ba135bb52"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
-    "typescript": "^5.9.3"
+    "eslint": "^10.17.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
   }
 }
