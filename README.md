@@ -37,14 +37,22 @@ sequenceDiagram
     else Authentication fails
         Issuer-->>User: Authentication failure
     end
-    Note over User: Create forum-specific user: createUser(publicKey, credential, forum)
-    Note over User: Create persona: user.createPersona()
-    User->>Forum: Request challenge: challenge()
-    Forum-->>User: Single-use challenge
-    Note over User: authorizePost(persona, challenge, post)
+    User->>User: createUser(publicKey, credential, forum)
+    User->>User: createPersona()
+    User->>Forum: Request challenge
+    Forum->>Forum: Create single-use challenge
+    Forum-->>User: challenge
+    User->>User: authorizePost(persona, challenge, post)
     User->>Forum: Submit post and authorization
     Forum->>Forum: verifyPost(post, authorization)
-    Forum-->>User: Return persona ID on success, or null on failure
+    Note right of Forum: Check validity and consume challenge on success
+    alt verifyPost returns persona ID
+        Forum->>Forum: Create post
+        Forum-->>User: Accept request
+    else verifyPost returns null
+        Forum->>Forum: Reject request
+        Forum-->>User: Reject request
+    end
 ```
 
 ```js
