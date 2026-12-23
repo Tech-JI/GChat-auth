@@ -29,6 +29,9 @@ sequenceDiagram
     participant Issuer
     participant Forum as Forum server
 
+    Issuer->>Issuer: createIssuer()
+    Forum->>Forum: createServer()
+    User->>User: createUser()
     User->>Issuer: Request a credential
     User->>Issuer: Application-defined interactive authentication
     alt Authentication succeeds
@@ -37,20 +40,22 @@ sequenceDiagram
     else Authentication fails
         Issuer-->>User: Authentication failure
     end
-    User->>User: createUser(publicKey, credential, forum)
+    User->>User: user.createUser(publicKey, credential, forum)
     User->>User: createPersona()
     User->>Forum: Request challenge
-    Forum->>Forum: Create single-use challenge
-    Forum-->>User: challenge
+    Forum->>Forum: challenge()
+    Forum-->>User: Single-use challenge
     User->>User: authorizePost(persona, challenge, post)
     User->>Forum: Submit post and authorization
     Forum->>Forum: verifyPost(post, authorization)
+    activate Forum
     Note right of Forum: Check validity and consume challenge on success
+    Forum-->>Forum: persona ID or null
+    deactivate Forum
     alt verifyPost returns persona ID
         Forum->>Forum: Create post
         Forum-->>User: Accept request
     else verifyPost returns null
-        Forum->>Forum: Reject request
         Forum-->>User: Reject request
     end
 ```
