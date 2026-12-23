@@ -1,6 +1,6 @@
 import referenceProvider from "./reference.js";
 import * as crypto from "node:crypto";
-import type { ServerProvider, Authorization, Server } from "./types.js";
+import type { ServerProvider, PostAttestation, Server } from "./types.js";
 import { checkForum, context } from "./context.js";
 
 const PENDING_CAPACITY = 10000;
@@ -26,10 +26,10 @@ export function createServer(provider: ServerProvider = referenceProvider): Serv
         pending.set(token, now + PENDING_EXPIRY_MS);
         return token;
       },
-      async verifyPost(post, authorization) {
+      async verifyPost(post, attestation) {
         try {
-          if (!authorization || typeof authorization !== "object") return null;
-          const { id, challenge, proof, signature } = authorization as Partial<Authorization>;
+          if (!attestation || typeof attestation !== "object") return null;
+          const { id, challenge, proof, signature } = attestation as Partial<PostAttestation>;
           const expiry = pending.get(challenge as string);
           if (!expiry || expiry <= Date.now()) return null;
           if (typeof id !== "string" || typeof signature !== "string") return null;

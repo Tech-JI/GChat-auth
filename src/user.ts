@@ -12,7 +12,7 @@ export function createUser(provider: UserProvider = referenceProvider): UserApi 
     checkForum(forum);
     return {
       createPersona,
-      async authorizePost(persona, challenge, post) {
+      async attestPost(persona, challenge, post) {
         const data = context(forum, persona.id, challenge, post);
         const proof = await provider.prove(publicKey, credential, data);
         const signature = crypto.sign(null, data, persona.privateKey).toString("base64url");
