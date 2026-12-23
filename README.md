@@ -137,4 +137,4 @@ No contribution guidelines are currently documented.
 
 ## License
 
-No license is currently declared in this repository.
+This project is licensed under the [Zero-Clause BSD License (0BSD)](LICENSE). Copyright (C) 2026 by TechGC.
