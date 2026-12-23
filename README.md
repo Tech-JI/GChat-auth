@@ -51,8 +51,11 @@ sequenceDiagram
     User->>Forum: Submit post and authorization
     Forum->>Forum: verifyPost(post, authorization)
     activate Forum
-    Note right of Forum: Check validity and consume challenge on success
-    Forum-->>Forum: persona ID or null
+    alt authorization valid
+        Forum-->>Forum: personaID
+    else authorization invalid
+        Forum-->>Forum: null
+    end
     deactivate Forum
     alt verifyPost returns persona ID
         Forum->>Forum: Create post
