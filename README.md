@@ -81,13 +81,27 @@ example().catch(console.error);
 
 ## API
 
-The package exports `createIssuer`, `createUser`, and `createServer` from `build/index.js`. Each factory accepts an optional provider; see [Replacing BBS](#replacing-bbs).
+The package exports `createIssuer`, `createUser`, and `createServer` from `build/index.js`. Each factory accepts an optional provider. See [Replacing BBS](#replacing-bbs).
+
+### Issuer
+
+Use the issuer API to create the issuer key pair and issue credentials after authenticating applicants with your chosen method.
 
 - `createIssuer().generateIssuer()` returns `{ secretKey, publicKey }`.
 - `createIssuer().issueCredential(secretKey)` returns a credential.
+
+### User
+
+Use the user API to create forum-specific users, create unlinkable personas, and authorize posts.
+
 - `createUser().createUser(publicKey, credential, forum)` creates a user for a forum.
 - `user.createPersona()` creates a persona with an Ed25519 key pair.
 - `user.authorizePost(persona, challenge, post)` creates an authorization for the exact post string and challenge.
+
+### Server
+
+Use the server API to issue single-use challenges and verify authorized posts.
+
 - `createServer().createServer(publicKey, forum)` creates a verifier for a forum.
 - `server.challenge()` creates a challenge.
 - `server.verifyPost(post, authorization)` returns the persona ID on success, or `null` on failure.
