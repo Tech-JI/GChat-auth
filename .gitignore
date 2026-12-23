@@ -1,0 +1,15 @@
+*
+
+!/.gitignore
+!/README.md
+!/LICENSE
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/src/
+!/src/*.ts
+!/.npmignore
+!/forum.test.js
+!/eslint.config.mjs
+!/.github/
+!/.github/**
