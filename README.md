@@ -122,14 +122,14 @@ Use the server API to issue single-use challenges and verify authorized posts.
 
 ### Replacing BBS
 
-Each factory accepts an optional `AuthProvider`; pass the same provider implementation to the roles that need it, or replace `reference.js` to change the default. The forum code does not import BBS types. Provider methods may be synchronous or asynchronous:
+Each factory accepts an optional provider for the capabilities used by that role: `IssuerProvider` for `createIssuer`, `UserProvider` for `createUser`, and `ServerProvider` for `createServer`. Pass compatible provider implementations to the roles that need them. To change the default provider in this repository, replace or modify `src/reference.ts`. The forum code does not import BBS types. Provider methods may be synchronous or asynchronous:
 
 - `generateIssuer()` returns `{ secretKey, publicKey }`.
 - `issueCredential(secretKey)` returns a private credential.
 - `prove(publicKey, credential, context)` returns a fresh JSON-safe proof, hiding all credential messages and binding the exact context `Buffer` as the presentation header.
 - `verify(publicKey, proof, context)` returns `true` only for a valid proof under that key and context. Throw or return `false` on failure.
 
-Keys and credentials are opaque to the wrapper. Keep the same suite, encodings, message mapping, and headers for interoperability, or plan credential reissuance when migrating. Run the integration tests with the replacement provider before deployment.
+Keys, credentials, and proofs are opaque to the wrapper, but the provider implementations used for issuing, proving, and verifying must agree on their formats. Keep the same suite, encodings, message mapping, and headers for interoperability with existing credentials, or plan credential reissuance when migrating. Run the integration tests with the replacement provider before deployment.
 
 ## Contributing
 
