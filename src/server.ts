@@ -1,12 +1,12 @@
 import referenceProvider from "./reference.js";
 import * as crypto from "node:crypto";
-import type { AuthProvider, Authorization, Server } from "./types.js";
+import type { ServerProvider, Authorization, Server } from "./types.js";
 import { checkForum, context } from "./context.js";
 
 const PENDING_CAPACITY = 10000;
 const PENDING_EXPIRY_MS = 120000;
 
-export function createServer(provider: AuthProvider = referenceProvider): {
+export function createServer(provider: ServerProvider = referenceProvider): {
   createServer(publicKey: string, forum: string): Server;
 } {
   function createServer(publicKey: string, forum: string): Server {

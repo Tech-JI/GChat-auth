@@ -1,9 +1,9 @@
 import referenceProvider from "./reference.js";
 import * as crypto from "node:crypto";
 import { checkForum, context } from "./context.js";
-import type { AuthProvider, Credential, User, Persona } from "./types.js";
+import type { UserProvider, Credential, User, Persona } from "./types.js";
 
-export function createUser(provider: AuthProvider = referenceProvider): {
+export function createUser(provider: UserProvider = referenceProvider): {
   createUser(publicKey: string, credential: Credential, forum: string): User;
 } {
   function createUser(publicKey: string, credential: Credential, forum: string): User {
