@@ -1,9 +1,6 @@
-import { createRequire } from "node:module";
+import { BBS } from "./bbs/bbs.js";
 import { randomBytes } from "node:crypto";
 import type { AuthProvider, Credential, Issuer } from "./types.js";
-
-const require = createRequire(import.meta.url);
-const { BBS } = require("../build/bbs/bbs.js");
 
 const bbs = new BBS();
 const generators = bbs.create_generators(1);
