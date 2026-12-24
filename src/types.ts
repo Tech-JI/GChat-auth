@@ -10,7 +10,7 @@ export interface Credential {
   signature: string;
 }
 
-export interface Authorization {
+export interface PostAttestation {
   id: string;
   challenge: string;
   proof: string;
@@ -39,10 +39,10 @@ export interface Issuer {
 
 export interface User {
   createPersona(): Persona;
-  authorizePost(persona: Persona, challenge: string, post: string): Promise<Authorization>;
+  attestPost(persona: Persona, challenge: string, post: string): Promise<PostAttestation>;
 }
 
 export interface Server {
   challenge(): string;
-  verifyPost(post: string, authorization: Authorization | null | unknown): Promise<string | null>;
+  verifyPost(post: string, attestation: PostAttestation | null | unknown): Promise<string | null>;
 }

@@ -26,14 +26,14 @@ test('one credential, independent personas and fresh presentations', async () =>
   const other = user.createPersona();
   assert.notEqual(persona.id, other.id);
   const token = server.challenge();
-  const a = await user.authorizePost(persona, token, post);
-  const b = await user.authorizePost(persona, token, post);
+  const a = await user.attestPost(persona, token, post);
+  const b = await user.attestPost(persona, token, post);
   assert.notEqual(a.proof, b.proof);
   assert.deepEqual(Object.keys(a).sort(), ['challenge', 'id', 'proof', 'signature']);
   assert.equal(await server.verifyPost(post, JSON.parse(JSON.stringify(a))), persona.id);
   assert.equal(await server.verifyPost(post, b), null);
   for (const p of [other, persona]) {
-    const request = await user.authorizePost(p, server.challenge(), post);
+    const request = await user.attestPost(p, server.challenge(), post);
     assert.equal(await server.verifyPost(post, request), p.id);
   }
 });
@@ -41,13 +41,13 @@ test('one credential, independent personas and fresh presentations', async () =>
 test('binds proof to persona, challenge and post; consumes once under contention', async () => {
   const { user, server, persona } = await setup();
   const token = server.challenge();
-  const a = await user.authorizePost(persona, token, post);
+  const a = await user.attestPost(persona, token, post);
   assert.equal(await server.verifyPost('edited', a), null);
   assert.equal(await server.verifyPost(post, null), null);
   assert.equal(await server.verifyPost(post, { ...a, proof: 'bad' }), null);
   assert.equal(await server.verifyPost(post, { ...a, signature: 'A'.repeat(86) }), null);
   for (const [p, t, text] of [[user.createPersona(), token, post], [persona, server.challenge(), post], [persona, token, 'edited']]) {
-    const other = await user.authorizePost(p, t, text);
+    const other = await user.attestPost(p, t, text);
     assert.equal(await server.verifyPost(text, { ...other, proof: a.proof }), null);
   }
   const results = await Promise.all([server.verifyPost(post, a), server.verifyPost(post, a)]);
@@ -58,18 +58,18 @@ test('rejects wrong issuer, wrong forum and invalid credentials', async () => {
   const { publicKey, credential, user, persona } = await setup();
   const other = await auth.issuer.generateIssuer();
   for (const server of [auth.server.createServer(other.publicKey, forum), auth.server.createServer(publicKey, 'elsewhere')]) {
-    const request = await user.authorizePost(persona, server.challenge(), post);
+    const request = await user.attestPost(persona, server.challenge(), post);
     assert.equal(await server.verifyPost(post, request), null);
   }
   const invalid = auth.user.createUser(publicKey, { ...credential, message: 'A'.repeat(43) }, forum);
-  await assert.rejects(invalid.authorizePost(persona, 'nonce', post));
+  await assert.rejects(invalid.attestPost(persona, 'nonce', post));
 });
 
 test('provider can be replaced and must explicitly accept', async () => {
   const provider = { ...referenceProvider, prove: () => 'opaque', verify: () => false };
   const user = createUser(provider).createUser('pk', {}, forum);
   const server = createServer(provider).createServer('pk', forum);
-  const request = await user.authorizePost(user.createPersona(), server.challenge(), post);
+  const request = await user.attestPost(user.createPersona(), server.challenge(), post);
   assert.equal(request.proof, 'opaque');
   assert.equal(await server.verifyPost(post, request), null);
 });

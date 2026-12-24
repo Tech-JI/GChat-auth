@@ -1,10 +1,10 @@
 {
-  "name": "GChat-auth",
+  "name": "gchat-auth",
   "version": "0.1.0",
   "description": "Authentication for anonymous posting on GChat.",
-  "main": "build/index.js",
+  "main": "./build/index.js",
   "scripts": {
-    "build": "tsc --noCheck --target es2020 --module commonjs --outDir build/bbs node_modules/bbs-node-reference/src/bbs.ts node_modules/bbs-node-reference/src/utils.ts node_modules/bbs-node-reference/src/math.ts node_modules/bbs-node-reference/src/ciphersuite.ts && node -e \"require('node:fs').writeFileSync('build/bbs/package.json', JSON.stringify({type:'commonjs'}))\" && tsc --noCheck --target es2020 --module NodeNext --moduleResolution NodeNext --rootDir src --outDir build src/index.ts src/reference.ts",
+    "build": "tsc",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -16,13 +16,23 @@
     "bbs-node-reference": true
   },
   "dependencies": {
-    "bbs-node-reference": "git+https://github.com/microsoft/bbs-node-reference.git#e43cce1d7c3174889dde33df9a1d2a6ba135bb52"
+    "bbs-node-reference": "git+https://github.com/Tech-JI/bbs-node-reference.git#ddc2da9123237057d210b1cd135b62d0a7919859",
+    "@types/node": "^26.6.12"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"
-  }
+  },
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "import": "./build/index.js"
+    }
+  },
+  "files": [
+    "build"
+  ]
 }
