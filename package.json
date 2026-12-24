@@ -16,7 +16,7 @@
     "bbs-node-reference": true
   },
   "dependencies": {
-    "bbs-node-reference": "git+https://github.com/Tech-JI/bbs-node-reference.git#ddc2da9123237057d210b1cd135b62d0a7919859",
+    "bbs-node-reference": "git+https://github.com/Tech-JI/bbs-node-reference.git#6cc25ae14e87915531fb0ca9979fc7598adbe2d8",
     "@types/node": "^26.6.12"
   },
   "devDependencies": {
