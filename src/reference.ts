@@ -1,4 +1,4 @@
-import { BBS } from "./bbs/bbs.js";
+import { BBS } from "bbs-node-reference";
 import { randomBytes } from "node:crypto";
 import type { AuthProvider, Credential, Issuer } from "./types.js";
 

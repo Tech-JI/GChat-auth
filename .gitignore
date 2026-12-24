@@ -9,7 +9,6 @@
 !/src/
 !/src/*.ts
 !/.npmrc
-!/build.mjs
 !/package.test.js
 !/forum.test.js
 !/eslint.config.mjs

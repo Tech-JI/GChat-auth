@@ -15,7 +15,7 @@ npm ci
 npm run build
 ```
 
-The build compiles the pinned Microsoft BBS library without running its demo. Run the integration tests with:
+The default provider imports Microsoft's BBS implementation through the pinned [Tech-JI packaging fork](https://github.com/Tech-JI/bbs-node-reference). Run the integration tests with:
 
 ```sh
 npm test

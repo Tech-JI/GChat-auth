@@ -4,7 +4,7 @@
   "description": "Authentication for anonymous posting on GChat.",
   "main": "./build/index.js",
   "scripts": {
-    "build": "node build.mjs",
+    "build": "tsc",
     "prepare": "npm run build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -16,13 +16,11 @@
     "bbs-node-reference": true
   },
   "dependencies": {
-    "@noble/curves": "1.9.8",
-    "@noble/hashes": "1.8.2",
+    "bbs-node-reference": "git+https://github.com/Tech-JI/bbs-node-reference.git#ddc2da9123237057d210b1cd135b62d0a7919859",
     "@types/node": "^26.6.12"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "bbs-node-reference": "git+https://github.com/microsoft/bbs-node-reference.git#e43cce1d7c3174889dde33df9a1d2a6ba135bb52",
     "eslint": "^10.17.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.77.0"

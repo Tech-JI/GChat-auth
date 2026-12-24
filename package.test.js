@@ -30,7 +30,7 @@ function checkConsumer(cwd, spec) {
 }
 
 function copySource(cwd) {
-  for (const file of ['package.json', 'package-lock.json', '.npmrc', '.gitignore', 'build.mjs', 'tsconfig.json', 'src']) {
+  for (const file of ['package.json', 'package-lock.json', '.npmrc', '.gitignore', 'tsconfig.json', 'src']) {
     cpSync(join(import.meta.dirname, file), join(cwd, file), { recursive: true });
   }
 }
